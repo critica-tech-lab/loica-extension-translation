@@ -56,11 +56,12 @@ Uses only generic extension seams — core names no extension:
 | Var | Default | Meaning |
 |-----|---------|---------|
 | `OLLAMA_URL` | `http://localhost:11434` | Ollama base URL |
-| `OLLAMA_TRANSLATE_MODEL` | `gemma3:12b` | model tag (any pulled model) |
+| `OLLAMA_TRANSLATE_MODEL` | `gemma4:12b` | model tag (any pulled model) |
 | `OLLAMA_KEEP_ALIVE` | `30m` | how long Ollama keeps the model resident |
 
-`gemma3:12b` and `qwen2.5:7b` both do multilingual translation well. Requires a
-running Ollama with the model pulled: `ollama pull gemma3:12b`.
+`gemma4:12b` and `qwen2.5:7b` both do multilingual translation well; requests
+send `think: false` (gemma4 reasons by default). Requires a running Ollama with
+the model pulled: `ollama pull gemma4:12b`.
 
 ### Efficiency
 

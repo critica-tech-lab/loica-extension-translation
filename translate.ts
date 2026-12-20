@@ -20,7 +20,7 @@
  *
  * Config via env (all optional):
  *   OLLAMA_URL             base url   (default http://localhost:11434)
- *   OLLAMA_TRANSLATE_MODEL model tag  (default gemma3:12b)
+ *   OLLAMA_TRANSLATE_MODEL model tag  (default gemma4:12b)
  *   OLLAMA_KEEP_ALIVE      resident   (default 30m)
  */
 import type { ActionFunctionArgs } from "react-router";
@@ -208,7 +208,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
       { status: 400 },
     );
   }
-  const model = process.env.OLLAMA_TRANSLATE_MODEL || "gemma3:12b";
+  const model = process.env.OLLAMA_TRANSLATE_MODEL || "gemma4:12b";
 
   // Size the context window to the selection instead of leaving gemma3's 128K
   // default: a small passage gets a small KV cache (less VRAM, faster). ×3 (not
@@ -225,6 +225,9 @@ export async function action({ request, params }: ActionFunctionArgs) {
       body: JSON.stringify({
         model,
         stream: true,
+        // gemma4 reasons by default, which delays the first token by minutes.
+        // Models without a thinking mode ignore this.
+        think: false,
         // Keep the model resident so a translate after a pause skips a cold reload.
         keep_alive: process.env.OLLAMA_KEEP_ALIVE || "30m",
         options: { temperature: 0.2, num_ctx: numCtx },
